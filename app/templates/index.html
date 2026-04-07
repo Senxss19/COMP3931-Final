@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portrait Restoration Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="container">
+      <header class="hero">
+        <p class="eyebrow">Local Inference Demo</p>
+        <h1>Historical Portrait Restoration</h1>
+        <p class="subtitle">
+          Upload an old or damaged portrait image. The demo restores it with your trained
+          <code>best.pt</code> checkpoint.
+        </p>
+      </header>
+
+      <section class="panel uploader-panel">
+        <div class="upload-grid">
+          <label class="dropzone" id="dropzone">
+            <input id="fileInput" type="file" accept="image/*" />
+            <span class="drop-title">Drop image here</span>
+            <span class="drop-sub">or click to select (PNG/JPG/WEBP)</span>
+          </label>
+          <div class="controls">
+            <button id="runBtn" class="btn primary" disabled>Restore</button>
+            <button id="clearBtn" class="btn ghost">Clear</button>
+            <div class="meta">
+              <span id="statusText">Waiting for upload</span>
+              <span id="latencyText">-- ms</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="result-grid">
+          <article class="card">
+            <h2>Input Image</h2>
+            <div class="image-wrap">
+              <img id="inputPreview" alt="input preview" />
+            </div>
+          </article>
+          <article class="card highlight">
+            <h2>Restored Image</h2>
+            <div class="image-wrap">
+              <img id="outputPreview" alt="restored image" />
+            </div>
+          </article>
+        </div>
+        <a id="downloadBtn" class="btn download hidden" download="restored.png">Download Restored Image</a>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
